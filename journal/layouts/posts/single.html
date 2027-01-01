@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="essay">
+<header>
+{{ if .Params.collection }}
+<details class="pick"><summary>{{ partial "kicker.html" . }}</summary>
+<nav aria-label="시리즈 목차">{{ range sort (where (where site.RegularPages "Section" "posts") "Params.collection" .Params.collection) "Params.part" }}
+<a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ if not (site.GetPage (printf "/series/%s" .Params.collection)).Params.topic }}<span>{{.Params.part}}편</span>{{ end }}{{ .Title }}</a>{{end}}<a href="/series/{{ .Params.collection }}/">시리즈 전체 보기</a></nav></details>
+{{ end }}
+<h1>{{ .Title }}</h1>
+<div class="by"><a href="/about/">이준수</a>{{ partial "post-time.html" (dict "post" . "detail" true) }}{{ with .Params.record }}<span>{{ . }}</span>{{ end }}</div>
+</header>
+{{ if or .Params.cover (not .Params.record) }}<img fetchpriority="high" class="cover" src="{{ partial "cover.html" . }}" alt="" width="960" height="576">{{ end }}
+<div class="reading">{{ .Content }}</div>
+{{ with .Params.followup }}
+{{ $original := site.GetPage (printf "/posts/%s" .) }}
+{{ if not $original }}{{ errorf "Unknown original post %q" . }}{{ end }}
+<p class="original-post">이전 글 <a href="{{ $original.RelPermalink }}">{{ $original.Title }}</a></p>
+{{ end }}
+<aside class="writer-end" aria-label="글쓴이">
+  <a href="/about/" rel="author">이준수</a>
+  <p>라이너에서 AI 에이전트 스쿼드를 맡고 있습니다. 직접 만들고 운영하면서 겪은 일을 씁니다.</p>
+  <nav aria-label="글쓴이 링크"><a href="/about/">소개</a><a href="https://github.com/adrinerDP">GitHub</a><a href="/index.xml" type="application/rss+xml">RSS</a></nav>
+</aside>
+</article>
+{{ end }}

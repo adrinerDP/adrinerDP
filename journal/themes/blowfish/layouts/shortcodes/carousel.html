@@ -1,0 +1,103 @@
+{{/* The interval in milliseconds. 0 turns autoplay off. */}}
+{{ $aspect := (split (.Get "aspectRatio") "-") }}
+{{ $aspectx := default "16" (index $aspect  0) }}
+{{ $aspecty := default "9" (index $aspect  1) }}
+{{ $interval := default "2000" (.Get "interval") }}
+
+{{ $page := .Page.Resources }}
+{{ $imagesTemp := .Get "images" }}
+{{ $imagesTemp = strings.TrimPrefix "{" $imagesTemp }}
+{{ $imagesTemp = strings.TrimSuffix "}" $imagesTemp }}
+{{ $imagesTemp := strings.Split $imagesTemp "," }}
+{{ $images := slice }}
+{{ range $imagesTemp }}
+  {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
+    {{ $url := . }}
+    {{ with resources.GetRemote $url }}
+      {{ $images = $images | append (dict "resource" . "key" $url) }}
+    {{ else }}
+      {{ warnf "[BLOWFISH] carousel: could not fetch %s in %s" $url $.Position }}
+    {{ end }}
+  {{ else }}
+    {{ range ($page.Match .) }}
+      {{ $images = $images | append (dict "resource" . "key" .Name) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $captionsParam := .Get "captions" }}
+{{ $captions := dict }}
+{{ if $captionsParam }}
+  {{ $captionsTemp := strings.TrimPrefix "{" $captionsParam }}
+  {{ $captionsTemp = strings.TrimSuffix "}" $captionsTemp }}
+  {{ range (strings.Split $captionsTemp ",") }}
+    {{ $pair := strings.Split . ":" }}
+    {{ if ge (len $pair) 2 }}
+      {{ $key := strings.TrimSpace (index $pair 0) }}
+      {{ $value := strings.TrimSpace (delimit (after 1 $pair) ":") }}
+      {{ $captions = merge $captions (dict $key $value) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $total := len $images }}
+{{ if not .Parent }}<div class="width-patch"></div>{{ end }}
+<div
+  class="carousel not-prose"
+  role="group"
+  aria-label="{{ i18n "carousel.label" }}"
+  data-interval="{{ $interval }}"
+  style="--carousel-ratio: {{ $aspectx }} / {{ $aspecty }};">
+  <div class="carousel-track" tabindex="0">
+    {{ range $index, $item := $images }}
+      {{ $resource := $item.resource }}
+      {{ $caption := "" }}
+      {{ range slice $resource.Name (path.Base $resource.Name) $resource.RelPermalink (path.Base $resource.RelPermalink) $item.key (path.Base $item.key) }}
+        {{ if and (not $caption) . }}
+          {{ with index $captions . }}{{ $caption = . }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $image := partial "functions/responsive-image.html" (dict "resource" $resource "widths" (slice 480 800 1200 1600) "src" 800) }}
+      <figure class="carousel-slide" role="group" aria-label="{{ add $index 1 }} / {{ $total }}">
+        <img
+          src="{{ $image.src }}"
+          {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 768px) 704px, 90vw"{{ end }}
+          {{ if gt $index 0 }}loading="lazy"{{ end }}
+          decoding="async"
+          class="nozoom"
+          alt="{{ $caption | markdownify | plainify }}">
+        {{ with $caption }}
+          <figcaption>{{ . | markdownify }}</figcaption>
+        {{ end }}
+      </figure>
+    {{ end }}
+  </div>
+
+  {{/* Without JavaScript the track still scrolls, so the controls stay hidden. */}}
+  {{ if gt $total 1 }}
+    <div class="carousel-controls" hidden>
+      <button type="button" class="carousel-button carousel-prev" aria-label="{{ i18n "carousel.previous" }}">
+        {{ partial "icon.html" "chevron-down" }}
+      </button>
+      <button type="button" class="carousel-button carousel-next" aria-label="{{ i18n "carousel.next" }}">
+        {{ partial "icon.html" "chevron-down" }}
+      </button>
+      <div class="carousel-bar">
+        {{ if gt (int $interval) 0 }}
+          <button
+            type="button"
+            class="carousel-toggle"
+            aria-label="{{ i18n "carousel.pause" }}"
+            data-label-pause="{{ i18n "carousel.pause" }}"
+            data-label-play="{{ i18n "carousel.play" }}">
+            <svg class="carousel-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" /></svg>
+            <svg class="carousel-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
+          </button>
+        {{ end }}
+        {{ range seq $total }}
+          <button type="button" class="carousel-dot" aria-label="{{ . }} / {{ $total }}"></button>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+</div>

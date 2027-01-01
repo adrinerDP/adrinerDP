@@ -1,0 +1,5 @@
+<span>
+  {{- $count := partial "functions/format-number.html" .WordCount -}}
+  {{- replace (i18n "article.word_count" .WordCount) (string .WordCount) $count | markdownify -}}
+</span>
+{{- /* Trim EOF */ -}}

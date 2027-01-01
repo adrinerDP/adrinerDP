@@ -1,0 +1,19 @@
+.DS_Store
+Thumbs.db
+db.json
+*.log
+node_modules/
+public/
+.deploy*/
+_multiconfig.yml
+.idea
+.vscode
+
+# Derived from source/about/index.md and the Sea templates
+/journal/assets/resume.html
+/journal/content/about/index.md
+/journal/static/about.css
+/journal/static/about.js
+/journal/static/main.css
+/journal/resources/
+/journal/.hugo_build.lock

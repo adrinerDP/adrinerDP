@@ -1,0 +1,114 @@
+global:
+  learn_more: "자세히 알아보기"
+  language: "KO"
+  language_menu: "언어"
+
+article:
+  anchor_label: "앵커"
+  date: "{{ .Date }}"
+  date_updated: "업데이트 날짜: {{ .Date }}"
+  draft: "초안"
+  edit_title: "내용 편집"
+  reading_time:
+    one: "{{ .Count }} 분"
+    other: "{{ .Count }} 분"
+  reading_time_title: "읽는 시간"
+  table_of_contents: "목차"
+  word_count:
+    one: "{{ .Count }} 단어수"
+    other: "{{ .Count }} 단어수"
+  views:
+    one: "{{ .Count }} 조회수"
+    other: "{{ .Count }} 조회수"
+  likes:
+    one: "{{ .Count }} 좋아요"
+    other: "{{ .Count }} 좋아요"
+  part_of_series: "이 글은 시리즈의 일부입니다."
+  part: "부분"
+  this_article: "이 글"
+  related_articles: "관련 글"
+  reply_by_email: "이메일로 답장"
+  reply_to: "{{ .Title }}에 대한 답장"
+  opens_new_tab: "새 탭에서 열림"
+  views_title: "조회수"
+  likes_title: "좋아요 수"
+  like: "좋아요"
+  remove_like: "좋아요 취소"
+
+a11y:
+  title: "접근성 설정"
+  disable_blur: "흐림 효과 끄기"
+  disable_images: "이미지 끄기"
+  show_link_underline: "링크 밑줄 표시"
+  font_size: "글꼴 크기"
+
+author:
+  byline_title: "작성자"
+
+code:
+  copy: "복사"
+  copied: "복사되었습니다"
+
+error:
+  404_title: "페이지를 찾을 수 없습니다 :confused:"
+  404_error: "오류 404"
+  404_description: "요청하신 페이지를 찾을 수 없습니다."
+
+footer:
+  dark_appearance: "다크 모드로 전환"
+  light_appearance: "라이트 모드로 전환"
+  powered_by: "{{ .Hugo }} &amp; {{ .Theme }} 로 제공됨"
+
+list:
+  externalurl_title: "외부 사이트로 링크"
+  no_articles: "아직 게시된 글이 없습니다."
+
+nav:
+  breadcrumb: "탐색 경로"
+  scroll_to_top_title: "맨 위로 스크롤"
+  skip_to_main: "본문으로 건너뛰기"
+
+search:
+  open_button_title: "검색하기 (/)"
+  close_button_title: "닫기 (Esc)"
+  input_placeholder: "검색"
+  no_results: "결과 없음"
+  results_count: "결과: %d개"
+
+sharing:
+  email: "이메일로 전송"
+  facebook: "Facebook에서 공유"
+  line: "LINE에 공유하기"
+  linkedin: "LinkedIn에서 공유"
+  pinterest: "Pinterest에 고정"
+  reddit: "Reddit에 게시"
+  twitter: "Twitter에 트윗"
+
+shortcode:
+  recent_articles: "최근 글"
+
+recent:
+  show_more: "더 보기"
+
+cookie_notice:
+  message_with_link: "이 웹사이트는 쿠키 및 유사한 기술을 사용합니다. 개인정보 처리방침을 읽어보세요"
+  message: "이 웹사이트는 쿠키 및 유사한 기술을 사용합니다. 이 웹사이트를 사용하면 이에 동의하는 것으로 간주됩니다."
+  privacy_policy: "개인정보 처리방침"
+  button: "확인했습니다"
+  image_alt: "쿠키 아이콘"
+
+kofi:
+  support_me: "후원하기"
+
+carousel:
+  previous: "이전 슬라이드"
+  next: "다음 슬라이드"
+  pause: "일시정지"
+  play: "재생"
+  label: "이미지 캐러셀"
+
+layout_switcher:
+  eyebrow: "테마 체험"
+  title: "홈페이지 레이아웃을 사용해 보세요"
+  intro: "같은 콘텐츠를 Blowfish의 모든 기본 레이아웃으로 볼 수 있습니다. 하나를 선택하면 바로 여기에서 미리 볼 수 있습니다."
+  docs: "레이아웃 문서"

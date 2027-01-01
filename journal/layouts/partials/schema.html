@@ -1,0 +1,9 @@
+{{/* Only supply the metadata needed for the final build pass. */}}
+{{ $data := dict "title" .Title "short" .Params.sharetitle "description" (.Description | default (.Summary | plainify)) "collection" .Params.collection "position" .Params.part "url" .Permalink }}
+{{ if and .IsPage (eq .Section "series") }}
+  {{ $data = merge $data (dict "topic" .Params.topic "art" .Params.cover) }}
+{{ end }}
+{{ if and .IsPage (eq .Section "posts") }}
+  {{ $data = merge $data (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "art" (partial "cover.html" .)) }}
+{{ end }}
+<script type="application/json" id="page-meta">{{ $data | jsonify | safeJS }}</script>

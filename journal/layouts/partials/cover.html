@@ -1,0 +1,2 @@
+{{- if and .Params.record (not .Params.cover) -}}/art/3.svg{{- else -}}{{- .Params.cover | default (printf "/art/%v.svg" .Params.part) -}}
+{{- end -}}

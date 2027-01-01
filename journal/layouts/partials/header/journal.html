@@ -1,0 +1,11 @@
+<nav class="mast" aria-label="주 메뉴">
+<a class="word" href="/">adriner.log</a>
+<a href="/" {{ if not (in (slice "series" "about") .Section) }}aria-current="page"{{ end }}>글</a>
+<a href="/series/" {{ if eq .Section "series" }}aria-current="page"{{ end }}>시리즈</a>
+<a href="/about/" {{ if eq .Section "about" }}aria-current="page"{{ end }}>소개</a>
+{{ if eq .Section "about" }}<a class="iconbtn" href="/?search" aria-label="글 검색">{{ else }}<button type="button" aria-label="글 검색" class="iconbtn" id="search-button">{{ end }}
+<svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+{{ if eq .Section "about" }}</a>{{else}}</button>{{end}}
+<button class="iconbtn" id="mode" aria-label="화면 모드 전환"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+</nav>
+<script src="/journal.js?v={{ readFile "static/journal.js" | sha256 | truncate 12 "" }}" defer></script>

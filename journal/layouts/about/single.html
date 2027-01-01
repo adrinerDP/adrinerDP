@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "schema.html" . }}<title>소개 | adriner.log</title>
+<script>if(localStorage.appearance==='dark'){document.documentElement.classList.add('dark');document.documentElement.setAttribute('theme','dark')}</script>
+<link rel="stylesheet" href="/main.css"><link rel="stylesheet" href="/about.css"><link rel="stylesheet" href="/mast.css?v={{ readFile "static/mast.css" | sha256 | truncate 12 "" }}">
+<script defer src="/_vercel/insights/script.js"></script></head><body><header>{{ partial "header/journal.html" . }}</header>
+{{ (resources.Get "resume.html").Content | safeHTML }}
+{{ partial "footer.html" . }}<script src="/about.js"></script></body></html>

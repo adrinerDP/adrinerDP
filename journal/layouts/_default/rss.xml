@@ -1,0 +1,12 @@
+{{- $pages := .RegularPages.ByPublishDate.Reverse -}}
+{{- if .IsHome }}{{ $pages = (where site.RegularPages "Section" "posts").ByPublishDate.Reverse }}{{ end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>{{ .Title }}</title><link>{{ .Permalink }}</link>
+<description>{{ .Description }}</description><language>ko-KR</language>
+<atom:link href="{{ .Permalink }}index.xml" rel="self" type="application/rss+xml"/>
+{{ range $pages }}<item>
+<title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid>
+{{ if not .PublishDate.IsZero }}<pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}
+<description>{{ .Summary | plainify }}</description></item>{{ end }}
+</channel></rss>

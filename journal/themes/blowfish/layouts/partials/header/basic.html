@@ -1,0 +1,94 @@
+<div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  {{ $logo := false }}
+  {{ with .Site.Params.Logo }}
+    {{ $logo = resources.Get . }}
+  {{ end }}
+  {{ $showTitle := not .Site.Params.disableTextInHeader }}
+  {{ if or $logo $showTitle }}
+    <a href="{{ "" | relLangURL }}" class="flex items-center gap-2 min-w-0">
+      {{ if $logo }}
+        {{ if not $showTitle }}
+          <span class="sr-only">{{ .Site.Title | markdownify }}</span>
+        {{ end }}
+        {{ if eq $logo.MediaType.SubType "svg" }}
+          <span aria-hidden="true" class="logo shrink-0 object-scale-down object-left nozoom">
+            {{ $logo.Content | safeHTML }}
+          </span>
+        {{ else }}
+          {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 240)) }}
+          <img
+            src="{{ $image.src }}"
+            width="{{ div $logo.Width 2 }}"
+            height="{{ div $logo.Height 2 }}"
+            class="logo shrink-0 max-h-20 max-w-20 object-scale-down object-left nozoom"
+            alt="">
+        {{ end }}
+      {{ end }}
+      {{ if $showTitle }}
+        {{/* Not a span: highlightCurrentMenuArea underlines every span in a link to the current page */}}
+        <div class="text-base font-medium truncate">
+          {{ .Site.Title | markdownify }}
+        </div>
+      {{ end }}
+    </a>
+  {{ end }}
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      {{ partial "header/components/desktop-menu.html" . }}
+    </div>
+    <div class="flex md:hidden">
+      {{ partial "header/components/mobile-menu.html" . }}
+    </div>
+  </div>
+</div>
+
+{{ if .Site.Menus.subnavigation }}
+  <nav id="main-menu" aria-label="{{ i18n "nav.main_menu" }}">
+    <div
+      class="main-menu flex pb-3 flex-col items-end justify-between md:justify-start space-x-3 {{ if .Site.Params.Logo }}
+        -mt-[15px]
+      {{ end }}">
+      <div class="hidden md:flex items-center space-x-5">
+        {{ range .Site.Menus.subnavigation }}
+          {{ $current := partial "menu-current.html" . }}
+          <a
+            href="{{ .URL }}"
+            {{ with $current }}aria-current="{{ . }}"{{ end }}
+            {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
+              target="_blank"
+              {{ with .Name }}data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end }}
+            {{ end }}
+            class="flex items-center bf-icon-color-hover">
+            {{ if .Pre }}
+              <span {{ if and .Pre .Name }}class="me-1"{{ end }}>
+                {{ partial "icon.html" .Pre }}
+              </span>
+            {{ end }}
+            <span class="text-xs font-light" title="{{ .Title }}">
+              {{ .Name | markdownify }}
+            </span>
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </nav>
+{{ end }}
+
+{{ if .Site.Params.highlightCurrentMenuArea }}
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+{{ end }}

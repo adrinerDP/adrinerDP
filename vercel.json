@@ -1,0 +1,47 @@
+{
+  "framework": null,
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/archives/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/archives/:path*/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/archives/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tags/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tags/:path*/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tags/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:year/:month/:day/hello-world/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:year/:month/:day/hello-world",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

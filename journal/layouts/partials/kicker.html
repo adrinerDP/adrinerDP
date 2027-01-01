@@ -1,0 +1,5 @@
+{{- if .Params.collection -}}
+{{- with site.GetPage (printf "/series/%s" .Params.collection) -}}{{ .Title }}{{ if not .Params.topic }} {{ $.Params.part }}편{{ end }}{{- end -}}
+{{- else -}}
+{{ .Params.category | default "글" }}
+{{- end -}}

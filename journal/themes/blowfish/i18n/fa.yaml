@@ -1,0 +1,120 @@
+global:
+  learn_more: "بیشتر بدانید"
+  language: "FA"
+  language_menu: "زبان"
+
+article:
+  anchor_label: "لنگر"
+  date: "{{ .Date }}"
+  date_updated: "آخرین تغییر: {{ .Date }}"
+  draft: "پیش‌نویس"
+  edit_title: "ویرایش محتوا"
+  reading_time:
+    one: "{{ .Count }} دقیقه"
+    other: "{{ .Count }} دقیقه"
+  reading_time_title: "زمان مطالعه"
+  table_of_contents: "فهرست مطالب"
+  word_count:
+    one: "{{ .Count }} کلمه"
+    other: "{{ .Count }} کلمه"
+  views:
+    one: "{{ .Count }} بازدید"
+    other: "{{ .Count }} بازدید"
+  likes:
+    one: "{{ .Count }} نفر پسندید"
+    other: "{{ .Count }} نفر پسندیدن"
+  part_of_series: "این مقاله بخشی از یک مجموعه مقالات است."
+  part: "بخش"
+  this_article: "همین مقاله"
+  related_articles: "مقاله‌های مرتبط"
+  reply_by_email: "پاسخ از طریق ایمیل"
+  reply_to: "پاسخ به {{ .Title }}"
+  zen_mode_title:
+    enable: "فعال کردن حالت تمام متن"
+    disable: "غیر فعال کردن حالت تمام متن"
+  opens_new_tab: "در زبانهٔ جدید باز می‌شود"
+  views_title: "بازدیدها"
+  likes_title: "پسندها"
+  like: "پسندیدن"
+  remove_like: "حذف پسند"
+
+a11y:
+  title: "تنظیمات دسترسی"
+  disable_blur: "غیرفعال کردن تاری"
+  disable_images: "غیرفعال کردن تصاویر"
+  show_link_underline: "نمایش زیرخط لینک"
+  font_size: "اندازه فونت"
+
+author:
+  byline_title: "نویسنده"
+
+code:
+  copy: "کپی کردن"
+  copied: "کپی شد"
+
+error:
+  404_title: "صفحه مورد نظر یافت نشد :confused:"
+  404_error: "خطای ۴۰۴"
+  404_description: "به نظر می‌رسد صفحه‌ای که درخواست کرده‌اید وجود ندارد."
+
+footer:
+  dark_appearance: "حالت تاریک"
+  light_appearance: "حالت روشن"
+  powered_by: "قدرت گرفته از {{ .Hugo }} و {{ .Theme }}"
+
+list:
+  externalurl_title: "پیوند به وبگاه خارجی"
+  no_articles: "هیچ مقاله‌ای برای نمایش وجود ندارد."
+
+nav:
+  breadcrumb: "مسیر راهنما"
+  scroll_to_top_title: "بازگشت به بالا"
+  skip_to_main: "رفتن به محتوای اصلی"
+
+search:
+  open_button_title: "جستجو (/)"
+  close_button_title: "بستن (Esc)"
+  input_placeholder: "جستجو"
+  no_results: "نتیجه‌ای یافت نشد"
+  results_count: "نتایج: %d"
+
+sharing:
+  email: "ارسال از طریق ایمیل"
+  facebook: "هم‌رسانی در فیس‌بوک"
+  line: "هم‌رسانی در لاین"
+  linkedin: "هم‌رسانی در لینکدین"
+  pinterest: "هم‌رسانی در پینترست"
+  reddit: "هم‌رسانی در ردیت"
+  twitter: "هم‌رسانی در توییتر"
+  bluesky: "هم‌رسانی در بلواسکای"
+  whatsapp: "هم‌رسانی در واتس‌اپ"
+  telegram: "هم‌رسانی در تلگرام"
+
+shortcode:
+  recent_articles: "مقاله‌های اخیر"
+
+recent:
+  show_more: "نمایش بیشتر"
+
+cookie_notice:
+  message_with_link: "این وب‌سایت از کوکی‌ها و فناوری‌های مشابه استفاده می‌کند. سیاست حفظ حریم خصوصی ما را بخوانید"
+  message: "این وب‌سایت از کوکی‌ها و فناوری‌های مشابه استفاده می‌کند. با استفاده از این وب‌سایت، شما این را می‌پذیرید."
+  privacy_policy: "سیاست حفظ حریم خصوصی ما"
+  button: "متوجه شدم"
+  image_alt: "نماد کوکی"
+
+kofi:
+  support_me: "از من حمایت کنید"
+
+carousel:
+  previous: "اسلاید قبلی"
+  next: "اسلاید بعدی"
+  pause: "توقف"
+  play: "پخش"
+  label: "نمایش اسلایدی تصاویر"
+
+layout_switcher:
+  eyebrow: "محیط آزمایش قالب"
+  title: "یک چیدمان صفحهٔ اصلی را امتحان کنید"
+  intro: "همان محتوا در همهٔ چیدمان‌های داخلی Blowfish. یکی را انتخاب کنید تا همین‌جا پیش‌نمایش آن را ببینید."
+  docs: "مستندات چیدمان‌ها"
