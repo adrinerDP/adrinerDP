@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ $items := sort (where (where site.RegularPages "Section" "posts") "Params.collection" .File.ContentBaseName) "Params.part" }}
+<section class="feed collection">
+<a class="back-series" href="/series/">‹ 시리즈 전체 보기</a>
+<h1>{{ .Title }}</h1>
+<p>{{ .Description }} <span>글 {{ len $items }}편</span></p>
+{{ range $items }}{{ partial "entry.html" . }}{{ end }}
+</section>
+{{ end }}

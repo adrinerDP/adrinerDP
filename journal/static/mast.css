@@ -1,0 +1,17 @@
+@font-face{font-family:Pretendard;src:url(/fonts/pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#191f28;--soft:#4e5968;--muted:#667382;--stroke:#eceef1;--primary:#176ee4;--paper:white}
+html.dark{--ink:#f4f5f7;--soft:#ccd1d9;--muted:#a5afbd;--stroke:#30353d;--primary:#70afff;--paper:#17191d}
+body>header{border-bottom:1px solid var(--stroke)}
+.mast,.foot{display:flex;align-items:center;max-width:1080px;width:calc(100% - 48px);margin:auto;font:550 16px/1.4 Pretendard,-apple-system,sans-serif;letter-spacing:-.02em;color:var(--soft)}
+.mast{height:74px;gap:6px}
+.mast a,.mast button{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;color:inherit;background:transparent;border:0;font:inherit;cursor:pointer;padding:0;text-decoration:none}
+.mast a.word{margin-right:auto;font-weight:600;font-size:23px;letter-spacing:-.045em;color:var(--ink)}
+.mast .iconbtn svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;fill:none}
+.mast a[aria-current],.mast a:not(.word):hover,.mast button:hover{color:var(--ink);font-weight:720}
+.mast #mode{margin-right:-9px}
+html:not(.dark) #mode svg+svg,.dark #mode svg:first-child{display:none}
+.foot{border-top:1px solid var(--stroke);padding:28px 0 46px;justify-content:center;font-size:14px;color:var(--muted);margin-top:70px}
+@media(max-width:600px){.mast,.foot{width:calc(100% - 40px)}.mast{gap:0;height:62px;font-size:15px}.mast a.word{font-size:19px}}
+
+@media(max-width:320px){html body{min-width:0}}
+@media(max-width:360px){.mast a:not(.word),.mast button{min-width:36px}.mast a.word{font-size:18px}}

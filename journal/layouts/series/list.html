@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="feed collection">
+<h1>{{ .Title }}</h1>
+{{ partial "series-grid.html" .RegularPages.ByWeight }}
+</section>
+{{ end }}

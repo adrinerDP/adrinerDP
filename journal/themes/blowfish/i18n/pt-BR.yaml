@@ -1,0 +1,111 @@
+global:
+  learn_more: "Saiba mais"
+  language: "PT-BR"
+  language_menu: "Idioma"
+
+article:
+  anchor_label: "Âncora"
+  date: "{{ .Date }}"
+  date_updated: "Atualizado em: {{ .Date }}"
+  draft: "Rascunho"
+  edit_title: "Editar Conteúdo"
+  reading_time:
+    one: "{{ .Count }} minuto"
+    other: "{{ .Count }} minutos"
+  reading_time_title: "Tempo de leitura"
+  table_of_contents: "Tabela de conteúdos"
+  word_count:
+    one: "{{ .Count }} palavra"
+    other: "{{ .Count }} palavras"
+  views:
+    one: "{{ .Count }} visualização"
+    other: "{{ .Count }} visualizaçōes"
+  part_of_series: "Este artigo faz parte de uma série de artigos."
+  part: "Parte"
+  this_article: "Esse Artigo"
+  related_articles: "Relacionados"
+  reply_by_email: "Responder por email"
+  reply_to: "Resposta a {{ .Title }}"
+  opens_new_tab: "abre em uma nova aba"
+  views_title: "Visualizações"
+  likes_title: "Curtidas"
+  like: "Curtir"
+  remove_like: "Remover curtida"
+
+a11y:
+  title: "Configurações de acessibilidade"
+  disable_blur: "Desativar desfoque"
+  disable_images: "Desativar imagens"
+  show_link_underline: "Mostrar sublinhado de links"
+  font_size: "Tamanho da fonte"
+
+author:
+  byline_title: "Autor"
+
+code:
+  copy: "Copiar"
+  copied: "Copiado"
+
+error:
+  404_title: "Página não encontrada :confused:"
+  404_error: "Erro 404"
+  404_description: "Aparentemente a página requisitada não existe."
+
+footer:
+  dark_appearance: "Mudar para modo escuro"
+  light_appearance: "Mudar para modo claro"
+  powered_by: "Movido por {{ .Hugo }} &amp; {{ .Theme }}"
+
+list:
+  externalurl_title: "Link para site externo"
+  no_articles: "Não tem artigos para listar aqui ainda."
+
+nav:
+  breadcrumb: "Trilha de navegação"
+  scroll_to_top_title: "Ir para o topo"
+  skip_to_main: "Ir para o conteúdo principal"
+
+search:
+  open_button_title: "Pesquisar (/)"
+  close_button_title: "Fechar (Esc)"
+  input_placeholder: "Pesquisar"
+  no_results: "Nenhum resultado"
+  results_count: "Resultados: %d"
+
+sharing:
+  email: "Enviar por email"
+  facebook: "Compartilhar pelo Facebook"
+  line: "Compartilhar pelo LINE"
+  linkedin: "Compartilhar pelo LinkedIn"
+  pinterest: "Pin no Pinterest"
+  reddit: "Postar no Reddit"
+  twitter: "Tweet no Twitter"
+
+shortcode:
+  recent_articles: "Recente"
+
+recent:
+  show_more: "Mostrar Mais"
+
+cookie_notice:
+  message_with_link: "Este site usa cookies e tecnologias semelhantes. Leia nossa política de privacidade"
+  message: "Este site usa cookies e tecnologias semelhantes. Ao usar este site, você aceita isso."
+  privacy_policy: "política de privacidade"
+  button: "Entendi"
+  image_alt: "Ícone de cookie"
+
+kofi:
+  support_me: "Me apoie"
+
+carousel:
+  previous: "Slide anterior"
+  next: "Próximo slide"
+  pause: "Pausar"
+  play: "Reproduzir"
+  label: "Carrossel de imagens"
+
+layout_switcher:
+  eyebrow: "Área de testes do tema"
+  title: "Experimente um layout de página inicial"
+  intro: "O mesmo conteúdo em todos os layouts integrados do Blowfish. Escolha um para vê-lo aqui mesmo."
+  docs: "Documentação dos layouts"

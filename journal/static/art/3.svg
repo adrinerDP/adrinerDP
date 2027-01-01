@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 960 576"><defs><linearGradient id="g0" x2=".25" y2="1"><stop stop-color="#459aff"/><stop offset="1" stop-color="#c3e6ff"/></linearGradient><linearGradient id="g1" x2=".25" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cbe8ff"/></linearGradient><linearGradient id="g2" x2=".25" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e0edff"/></linearGradient><linearGradient id="g3" x2=".25" y2="1"><stop stop-color="#2373ed"/><stop offset="1" stop-color="#0c43c9"/></linearGradient><linearGradient id="g4" x2=".25" y2="1"><stop stop-color="#8fc8ff"/><stop offset="1" stop-color="#367bf8"/></linearGradient>
+ <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="2" dy="22" stdDeviation="17" flood-color="#17285a" flood-opacity=".2"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs><path fill="url(#g0)" d="M0 0h960v576H0z"/>
+<g opacity=".75" transform="translate(752 165) scale(.8)"><path d="M0 160Q-20 55 103 83C121-29 293-27 312 92Q413 77 436 160Z" fill="url(#g1)"/></g>
+<g transform="translate(-150 292) scale(1.2)"><path d="M0 160Q-20 55 103 83C121-29 293-27 312 92Q413 77 436 160Z" fill="url(#g1)"/></g>
+<path d="M-20 244C164 265 260 524 134 485S249 248 434 351" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 18" stroke-linecap="round"/>
+<g filter="url(#shadow)" stroke-linejoin="round" transform="rotate(-7 480 290)">
+<path fill="url(#g2)" d="M218 214 746 129 441 322Z"/>
+<path fill="url(#g3)" d="M380 294 746 129 428 439Z"/>
+<path fill="#1545b2" d="M428 439 465 326 575 346Z"/>
+<path fill="url(#g4)" d="M428 439 455 329 746 129Z"/>
+<path fill="url(#g2)" d="M455 329 746 129 642 446Z"/>
+<path stroke="#fff" fill="none" stroke-width="3" d="M220 214 745 129 455 329"/>
+</g>
+<g transform="translate(710 427) scale(1.16)"><path d="M0 160Q-20 55 103 83C121-29 293-27 312 92Q413 77 436 160Z" fill="url(#g1)"/></g><g transform="translate(-58 455)"><path d="M0 160Q-20 55 103 83C121-29 293-27 312 92Q413 77 436 160Z" fill="url(#g1)"/></g><path fill="#000" filter="url(#grain)" opacity=".065" d="M0 0h960v576H0z"/></svg>

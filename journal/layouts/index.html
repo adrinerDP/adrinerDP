@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $featured := slice }}
+{{ range .Params.featured }}
+  {{ with site.GetPage (printf "/posts/%s" .) }}{{ $featured = $featured | append . }}{{ end }}
+{{ end }}
+{{ with $featured }}
+<section aria-label="추천 글" class="feature">
+{{ range $i,$post := . }}
+<a class="lead" href="{{ .RelPermalink }}" {{ if $i }}inert{{end}}>
+<img {{ if not $i }}fetchpriority="high"{{ else }}loading="lazy"{{end}} src="{{ partial "cover.html" . }}" alt="" width="960" height="576">
+<div><span class="kicker">{{ partial "kicker.html" . }}</span><h2>{{ .Title }}</h2><p>{{ .Summary | plainify }}</p></div></a>
+{{ end }}
+{{ if gt (len .) 1 }}<div class="controls"><button aria-label="이전 추천 글">‹</button><span aria-live="polite">1 / {{ len . }}</span><button aria-label="다음 추천 글">›</button></div>{{ end }}
+</section>
+{{ end }}
+{{ partial "feed.html" . }}
+{{ with site.GetPage "/series" }}
+<section class="highlights">
+<header><h2>시리즈</h2><a href="{{ .RelPermalink }}">전체 보기 <span aria-hidden="true">›</span></a></header>
+{{ partial "series-grid.html" (first 2 .RegularPages.ByWeight) }}
+</section>
+{{ end }}
+{{ end }}

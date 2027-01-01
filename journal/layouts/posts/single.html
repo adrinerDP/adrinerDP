@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="essay">
+<header>
+{{ if .Params.collection }}
+<details class="pick"><summary>{{ partial "kicker.html" . }}</summary>
+<nav aria-label="시리즈 목차">{{ range sort (where (where site.RegularPages "Section" "posts") "Params.collection" .Params.collection) "Params.part" }}
+<a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ if not (site.GetPage (printf "/series/%s" .Params.collection)).Params.topic }}<span>{{.Params.part}}편</span>{{ end }}{{ .Title }}</a>{{end}}<a href="/series/{{ .Params.collection }}/">시리즈 전체 보기</a></nav></details>
+{{ end }}
+<h1>{{ .Title }}</h1>
+<div class="by"><a href="/about/">이준수</a>{{ partial "post-time.html" (dict "post" . "detail" true) }}</div>
+</header>
+<img fetchpriority="high" class="cover" src="{{ partial "cover.html" . }}" alt="" width="960" height="576">
+<div class="reading">{{ .Content }}</div>
+</article>
+{{ end }}

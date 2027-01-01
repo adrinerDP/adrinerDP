@@ -1,0 +1,13 @@
+{% set content = about(page.content) %}
+{{ content.nav }}
+<article class="sea-page-card-wrapper">
+  <div id="intro">
+    {{ content.name }}
+    {{ partial('_partial/landscape') }}
+  </div>
+  <div class="sea-article-content sea-doc" id="resume">{{ content.body }}</div>
+</article>
+<div hidden="" id="testbar" aria-label="풍경 미리보기"><div class="topline"><strong id="stamp"></strong><button id="live" aria-pressed="true">현재 시각</button><button id="minimize" aria-label="설정 접기">−</button></div><div id="controls">
+<div class="seasons"><button>봄</button><button>여름</button><button>가을</button><button>겨울</button></div>
+<div class="clock"><input type="range" min="0" max="1439" step="1" aria-label="시각"><div class="ticks"><button>새벽</button><button>아침</button><button>한낮</button><button>노을</button><button>밤</button></div></div>
+</div></div>

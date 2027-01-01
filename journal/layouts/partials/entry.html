@@ -1,0 +1,2 @@
+<a class="entry" data-category="{{ lower .Params.category }}" href="{{ .RelPermalink }}"><img loading="lazy" src="{{ partial "cover.html" . }}" width="960" height="576" alt="">
+<div><span class="kicker">{{ if and .Params.collection (not (site.GetPage (printf "/series/%s" .Params.collection)).Params.topic) }}{{ partial "kicker.html" . }}{{ else }}{{ .Params.category }}{{ end }}</span><h2>{{ .Title }}</h2><p>{{ .Summary | plainify }}</p>{{ partial "post-time.html" (dict "post" . "detail" false) }}</div></a>

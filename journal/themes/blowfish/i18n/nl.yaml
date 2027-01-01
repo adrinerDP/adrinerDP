@@ -1,0 +1,144 @@
+global:
+  learn_more: "Meer informatie"
+  language: "NL"
+  language_menu: "Taal"
+
+article:
+  anchor_label: "Anker"
+  date: "{{ .Date }}"
+  date_updated: "Bijgewerkt: {{ .Date }}"
+  draft: "Concept"
+  edit_title: "Inhoud bewerken"
+  reading_time:
+    one: "{{ .Count }} min"
+    other: "{{ .Count }} min"
+  reading_time_title: "Leestijd"
+  table_of_contents: "Inhoudsopgave"
+  word_count:
+    one: "{{ .Count }} woord"
+    other: "{{ .Count }} woorden"
+  views:
+    one: "{{ .Count }} weergave"
+    other: "{{ .Count }} weergaven"
+  likes:
+    one: "{{ .Count }} like"
+    other: "{{ .Count }} likes"
+  part_of_series: "Dit artikel is onderdeel van een serie."
+  part: "Deel"
+  this_article: "Dit artikel"
+  related_articles: "Gerelateerde artikelen"
+  reply_by_email: "Reageren via e-mail"
+  reply_to: "Reactie op {{ .Title }}"
+  zen_mode_title:
+    enable: "Zenmodus inschakelen"
+    disable: "Zenmodus uitschakelen"
+  opens_new_tab: "opent in een nieuw tabblad"
+  views_title: "Weergaven"
+  likes_title: "Vind-ik-leuks"
+  like: "Vind ik leuk"
+  remove_like: "Vind ik niet meer leuk"
+
+a11y:
+  title: "Toegankelijkheidsinstellingen"
+  disable_blur: "Vervaging uitschakelen"
+  disable_images: "Achtergrondafbeelding uitschakelen"
+  show_link_underline: "Links onderstrepen"
+  font_size: "Lettergrootte"
+
+author:
+  byline_title: "Auteur"
+
+code:
+  copy: "Kopiëren"
+  copied: "Gekopieerd"
+
+error:
+  404_title: "Pagina niet gevonden :confused:"
+  404_error: "Error 404"
+  404_description: "De pagina die je zoekt, is niet gevonden."
+  404_home: "Naar de homepage"
+
+footer:
+  dark_appearance: "Schakel over naar donkere weergave"
+  light_appearance: "Schakel over naar lichte weergave"
+  powered_by: "Aangedreven door {{ .Hugo }} &amp; {{ .Theme }}"
+
+list:
+  externalurl_title: "Externe link"
+  no_articles: "Er zijn nog geen artikelen om hier te vermelden."
+
+nav:
+  breadcrumb: "Kruimelpad"
+  close_menu: "Menu sluiten"
+  footer_menu: "Footermenu"
+  main_menu: "Hoofdmenu"
+  mobile_menu: "Mobiel menu"
+  scroll_to_top_title: "Scroll naar boven"
+  skip_to_main: "Naar de hoofdinhoud gaan"
+  toggle_submenu: "Submenu in- of uitklappen"
+
+search:
+  open_button_title: "Zoeken (/ of ⌘K)"
+  close_button_title: "Sluiten (Esc)"
+  input_placeholder: "Zoeken"
+  no_results: "Geen resultaten"
+  results_count: "Resultaten: %d"
+
+sharing:
+  email: "Delen via e-mail"
+  facebook: "Delen op Facebook"
+  line: "Delen op LINE"
+  linkedin: "Delen op LinkedIn"
+  pinterest: "Delen op Pinterest"
+  reddit: "Delen op Reddit"
+  twitter: "Delen op X"
+  bluesky: "Delen op Bluesky"
+  whatsapp: "Delen op WhatsApp"
+  telegram: "Delen op Telegram"
+  mastodon: "Delen op Mastodon"
+
+shortcode:
+  recent_articles: "Recent"
+
+recent:
+  show_more: "Meer tonen"
+
+admonition:
+  abstract: "Samenvatting"
+  bug: "Bug"
+  caution: "Voorzichtig"
+  danger: "Gevaar"
+  example: "Voorbeeld"
+  failure: "Mislukt"
+  important: "Belangrijk"
+  info: "Info"
+  note: "Opmerking"
+  question: "Vraag"
+  quote: "Citaat"
+  success: "Gelukt"
+  tip: "Tip"
+  todo: "Actiepunt"
+  warning: "Waarschuwing"
+
+cookie_notice:
+  message_with_link: "Deze website gebruikt cookies en vergelijkbare technologieën. Lees ons privacybeleid"
+  message: "Deze website gebruikt cookies en vergelijkbare technologieën. Door deze website te gebruiken, ga je hiermee akkoord."
+  privacy_policy: "privacybeleid"
+  button: "Begrepen"
+  image_alt: "Cookie-pictogram"
+
+kofi:
+  support_me: "Steun mij"
+
+carousel:
+  previous: "Vorige dia"
+  next: "Volgende dia"
+  pause: "Pauzeren"
+  play: "Afspelen"
+  label: "Afbeeldingencarrousel"
+
+layout_switcher:
+  eyebrow: "Thema uitproberen"
+  title: "Probeer een indeling voor de homepage"
+  intro: "Dezelfde inhoud in elke ingebouwde Blowfish-indeling. Kies er een om die hier te bekijken."
+  docs: "Documentatie over indelingen"

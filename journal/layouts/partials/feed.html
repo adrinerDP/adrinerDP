@@ -1,0 +1,13 @@
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<section id="articles" class="feed archive" tabindex="-1">
+<h1>전체 글</h1>
+<nav class="topics" aria-label="글 카테고리" hidden>
+<a data-filter="" href="{{ .RelPermalink }}#articles">전체</a>
+{{ range slice "Engineering" "Infrastructure" "Product" "Management" "Essay" }}
+{{ if where $posts "Params.category" . }}<a data-filter="{{ lower . }}" href="{{ $.RelPermalink }}?category={{ lower . }}#articles">{{ . }}</a>{{ end }}
+{{ end }}
+</nav>
+<div class="sr-only" role="status"></div>
+{{ range $posts }}{{ partial "entry.html" . }}{{ end }}
+<nav class="pages" aria-label="글 목록 페이지" hidden></nav>
+</section>
